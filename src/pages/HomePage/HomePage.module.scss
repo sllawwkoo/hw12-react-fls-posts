@@ -1,0 +1,81 @@
+.container {
+	width: 100%;
+	max-width: toRem(800);
+	margin: 2rem auto;
+	padding: toRem(40) toRem(20);
+	text-align: center;
+	background-color: var(--west-side-20); // відділяється від фону body
+	border-radius: toRem(12);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.title {
+	@include adaptiveValue("font-size", 36, 24);
+	font-weight: 700;
+	color: var(--west-side-70);
+	text-shadow: 0 toRem(4) toRem(4) rgba(0, 0, 0, 0.25);
+	margin-bottom: toRem(20);
+}
+
+.description {
+	margin-top: toRem(20);
+}
+
+.text {
+	@include adaptiveValue("font-size", 20, 12);
+	line-height: 1.6;
+	color: var(--west-side-60);
+	margin-bottom: toRem(30);
+	max-width: 700px;
+	margin-inline: auto;
+}
+
+.buttons {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: toRem(30);
+	margin-top: toRem(10);
+
+	@media (max-width: $mobileSmall) {
+		flex-direction: column;
+		gap: toRem(20);
+	}
+
+	& > * {
+		flex-basis: 40%;
+
+		@media (max-width: $mobileSmall) {
+			width: 90%;
+		}
+	}
+}
+
+.button {
+	background-color: var(--west-side-40);
+	color: var(--west-side-10);
+	font-weight: 600;
+	@include adaptiveValue("font-size", 16, 12);
+	@include adaptiveValue("padding-block", 12, 8);
+	@include adaptiveValue("padding-inline", 24, 20);
+	border: none;
+	border-radius: toRem(8);
+	cursor: pointer;
+	transition:
+		background-color var(--transition-ease-fast),
+		transform var(--transition-ease-fast);
+	will-change: background-color, transform;
+
+	@media (any-hover: hover) {
+		&:hover {
+			background-color: var(--west-side-50);
+			transform: translateY(-2px);
+		}
+	}
+
+	&:active {
+		background-color: var(--west-side-60);
+		transform: translateY(0);
+	}
+}

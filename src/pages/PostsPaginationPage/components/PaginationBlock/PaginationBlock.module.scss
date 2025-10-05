@@ -1,0 +1,117 @@
+.wrapper {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	@include adaptiveValue("gap", 10, 4);
+
+	margin: 2rem 0;
+
+	& > .button {
+		width: 100%;
+		max-width: 15%;
+
+		@media (max-width: $mobile) {
+			max-width: 20%;
+		}
+	}
+}
+
+.pagination {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: toRem(8);
+
+	& > .buttonPagination {
+		min-width: toRem(41);
+		// padding: toRem(8) toRem(10);
+		@include adaptiveValue("font-size", 16, 10);
+		@include adaptiveValue("padding-block", 8, 6);
+		@include adaptiveValue("padding-inline", 10, 8);
+	}
+}
+
+.button,
+.buttonPagination {
+	font-weight: 500;
+	border: none;
+	border-radius: toRem(8);
+	cursor: pointer;
+	box-shadow: 0 toRem(2) toRem(4) rgba(0, 0, 0, 0.1);
+}
+
+.button {
+	align-self: flex-start;
+	@include adaptiveValue("font-size", 16, 10);
+	@include adaptiveValue("padding-block", 10, 8);
+	@include adaptiveValue("padding-inline", 16, 8);
+	color: var(--west-side-70);
+	background-color: var(--west-side-20);
+	transition:
+		background-color var(--transition-base),
+		transform var(--transition-base);
+	will-change: background-color, transform;
+
+	&.disabled {
+		opacity: 0.5;
+		cursor: not-allowed;
+		transform: none;
+		box-shadow: none;
+	}
+
+	@media (any-hover: hover) {
+		&:not(:disabled):hover {
+			background-color: var(--west-side-30);
+			transform: translateY(toRem(-2));
+		}
+	}
+
+	&:not(:disabled):active {
+		background-color: var(--west-side-40);
+		transform: scale(0.97);
+	}
+}
+
+.buttonPagination {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	@include adaptiveValue("font-size", 18, 16);
+	background-color: var(--west-side-10);
+	color: var(--west-side-60);
+	border: toRem(1) solid var(--west-side-20);
+	transition:
+		background-color var(--transition-base),
+		transform var(--transition-base);
+	will-change: background-color, transform;
+
+	&.active {
+	background-color: var(--west-side-50);
+	color: var(--west-side-10);
+	border: 1px solid var(--west-side-60);
+	transform: scale(1.05);
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+
+	@media (any-hover: hover) {
+		&:hover {
+			background-color: var(--west-side-60);
+		}
+	}
+}
+
+	@media (any-hover: hover) {
+		&:not(.active):hover {
+			background-color: var(--west-side-20);
+			transform: translateY(toRem(-2));
+		}
+	}
+
+	&:not(.active):active {
+		background-color: var(--west-side-40);
+		transform: scale(0.97);
+	}
+}
+
+

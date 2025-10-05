@@ -1,0 +1,51 @@
+.wrapper {
+	display: flex;
+	align-items: center;
+	gap: toRem(10);
+	font-family: var(--font-ubuntu);
+	@include adaptiveValue("font-size", 18, 14);
+	color: var(--west-side-70);
+	padding: 0.5rem 1rem;
+	background-color: var(--west-side-10);
+	border: toRem(1) solid var(--west-side-30);
+	border-radius: toRem(12);
+	box-shadow: 0 toRem(2) toRem(6) rgba(0, 0, 0, 0.2);
+	width: fit-content;
+	transition:
+		background-color var(--transition-ease-base),
+		border-color var(--transition-ease-base);
+
+	@media (any-hover: hover) {
+		&:hover {
+			background-color: var(--west-side-20);
+			border-color: var(--west-side-40);
+		}
+	}
+}
+
+.select {
+	padding: toRem(6) toRem(10);
+	border-radius: toRem(8);
+	border: toRem(1) solid var(--west-side-30);
+	background-color: var(--west-side-10);
+	color: var(--west-side-70);
+	font-family: var(--font-ubuntu);
+	font-weight: 500;
+	cursor: pointer;
+	transition:
+		background-color var(--transition-ease-base),
+		border-color var(--transition-ease-base);
+
+	@media (any-hover: hover) {
+		&:hover {
+			border-color: var(--west-side-40);
+			background-color: var(--west-side-20);
+		}
+	}
+
+	&:focus {
+		outline: none;
+		border-color: var(--west-side-50);
+		box-shadow: 0 0 0 toRem(4) rgba(214, 167, 130, 0.4);
+	}
+}

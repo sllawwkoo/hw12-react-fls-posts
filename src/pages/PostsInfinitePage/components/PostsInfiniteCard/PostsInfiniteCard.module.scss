@@ -1,0 +1,88 @@
+.wrapper {
+	background-color: var(--west-side-20);
+	border: toRem(2) solid var(--west-side-30);
+	border-radius: toRem(16);
+	padding: 1.5rem;
+	box-shadow: 0 toRem(4) toRem(8) rgba(0, 0, 0, 0.2);
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	cursor: pointer;
+	transition:
+		background-color var(--transition-base),
+		transform var(--transition-base),
+		box-shadow var(--transition-base);
+	will-change: background-color, transform, box-shadow;
+
+	@media (any-hover: hover) {
+		&:hover {
+			background-color: var(--west-side-30);
+			transform: translateY(toRem(-3));
+			box-shadow: 0 toRem(6) toRem(12) rgba(0, 0, 0, 0.22);
+		}
+	}
+}
+
+.title {
+	@include adaptiveValue("font-size", 24, 18);
+	text-align: center;
+	font-weight: 700;
+	color: var(--west-side-60);
+	margin-bottom: 0.75rem;
+	transition: color var(--transition-fast);
+}
+
+.text {
+	@include adaptiveValue("font-size", 18, 14);
+	color: var(--west-side-60);
+	line-height: 1.6;
+	margin-bottom: 1rem;
+}
+
+.info {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font-family: var(--font-ubuntu);
+	color: var(--west-side-50);
+	font-size: 0.95rem;
+	margin-top: auto;
+	border-top: toRem(2) solid var(--west-side-40);
+	padding-top: 0.75rem;
+
+	@media (max-width: $mobileSmall) {
+		flex-direction: column;
+		gap: toRem(20);
+	}
+}
+
+.reactions {
+	display: flex;
+	gap: toRem(14);
+
+	@media (max-width: $mobileSmall) {
+		order: 2;
+	}
+
+	span {
+		display: flex;
+		align-items: center;
+		gap: 0.3rem;
+		font-weight: 500;
+	}
+}
+
+.like {
+	color: var(--west-side-70);
+}
+
+.dislike {
+	color: var(--west-side-50);
+}
+
+.author {
+	span {
+		font-weight: 600;
+		color: var(--west-side-60);
+	}
+}

@@ -1,0 +1,32 @@
+.container {
+	max-width: toRem(1000);
+	margin-inline: auto;
+	margin-block: toRem(20);
+		@include adaptiveValue("padding-block", 30, 20);
+	@include adaptiveValue("padding-inline", 30, 10);
+	background-color: var(--west-side-10);
+	border-radius: toRem(20);
+	box-shadow: 0 toRem(4) toRem(12) rgba(0, 0, 0, 0.08);
+	font-family: var(--font-ubuntu);
+	transition: background-color var(--transition-base);
+}
+
+.title {
+	@include adaptiveValue("font-size", 28, 20);
+	text-align: center;
+	font-weight: 700;
+	color: var(--west-side-60);
+	margin-bottom: 1.5rem;
+}
+
+.error {
+	margin: 1.5rem 0;
+	padding: 1rem;
+	@include adaptiveValue("font-size", 18, 14);
+	border-radius: toRem(12);
+	background-color: var(--west-side-20);
+	color: var(--west-side-70);
+	font-weight: 600;
+	text-align: center;
+	box-shadow: 0 0 toRem(6) rgba(148, 96, 49, 0.2);
+}

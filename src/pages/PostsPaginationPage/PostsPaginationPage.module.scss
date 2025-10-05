@@ -1,0 +1,69 @@
+.container {
+	max-width: toRem(1000);
+	margin-inline: auto;
+	margin-block: toRem(20);
+		@include adaptiveValue("padding-block", 30, 20);
+	@include adaptiveValue("padding-inline", 30, 10);
+	background-color: var(--west-side-10);
+	border-radius: toRem(20);
+	box-shadow: 0 toRem(4) toRem(12) rgba(0, 0, 0, 0.08);
+	font-family: var(--font-ubuntu);
+	transition: background-color var(--transition-base);
+}
+
+.header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: toRem(20);
+	margin-bottom: toRem(24);
+	padding-bottom: toRem(16);
+	border-bottom: toRem(2) solid var(--west-side-30);
+
+	@media (max-width: $mobileSmall) {
+		flex-direction: column;
+		justify-content: center;
+	}
+}
+
+.button {
+	background-color: var(--west-side-50);
+	color: var(--west-side-10);
+	font-family: var(--font-roboto);
+	font-weight: 600;
+	@include adaptiveValue("padding-block", 14, 10);
+	@include adaptiveValue("padding-inline", 20, 18);
+	@include adaptiveValue("font-size", 20, 16);
+	border: none;
+	border-radius: toRem(10);
+	cursor: pointer;
+	transition:
+		background-color var(--transition-base),
+		transform var(--transition-fast),
+		box-shadow var(--transition-base);
+
+	@media (any-hover: hover) {
+		&:hover {
+			background-color: var(--west-side-40);
+			box-shadow: 0 toRem(4) toRem(10) rgba(148, 96, 49, 0.3);
+			transform: translateY(toRem(-2));
+		}
+	}
+
+	&:active {
+		transform: translateY(toRem(1));
+		box-shadow: none;
+	}
+}
+
+.error {
+	margin: 1.5rem 0;
+	padding: 1rem;
+	@include adaptiveValue("font-size", 18, 14);
+	border-radius: toRem(12);
+	background-color: var(--west-side-20);
+	color: var(--west-side-70);
+	font-weight: 600;
+	text-align: center;
+	box-shadow: 0 0 toRem(6) rgba(148, 96, 49, 0.2);
+}

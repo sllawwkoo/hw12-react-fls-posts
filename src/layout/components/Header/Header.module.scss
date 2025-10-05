@@ -1,0 +1,60 @@
+.header {
+	padding-block: toRem(15);
+	box-shadow: 0 toRem(2) toRem(6) rgba(0, 0, 0, 0.4);
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	color: var(--west-side-70);
+	background-color: var(--west-side-40);
+}
+
+.container {
+	max-width: toRem(1200);
+	margin-inline: auto;
+	padding-inline: toRem(15);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.menu {
+	@media (max-width: $mobileSmall) {
+		width: 100%;
+	}
+
+	&__list {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		@include adaptiveValue("font-size", 24, 10);
+		line-height: 1.5;
+		@include adaptiveValue("gap", 90, 15);
+		flex-wrap: wrap;
+
+		@media (max-width: $mobileSmall) {
+			justify-content: space-between;
+		}
+	}
+
+	&__link {
+		position: relative;
+		font-weight: 600;
+		border-bottom: toRem(2) solid transparent;
+		transition:
+			color var(--transition-base),
+			border-color var(--transition-base);
+		will-change: color, border-color;
+
+		@media (any-hover: hover) {
+			&:hover {
+				color: var(--west-side-20);
+				border-bottom: toRem(2) solid var(--west-side-30);
+			}
+		}
+
+		&.active {
+			color: var(--west-side-10);
+			border-bottom: toRem(2) solid var(--west-side-50);
+		}
+	}
+}
